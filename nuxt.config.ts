@@ -48,7 +48,7 @@ export default defineNuxtConfig({
 
   // App configuration
   app: {
-    baseURL: '/',
+    baseURL: process.env.GITHUB_ACTIONS ? '/emmanuel-j-koh-website/' : '/',
     head: {
       title: 'Emmanuel Justin Koh - Terminal Portfolio',
       htmlAttrs: {
