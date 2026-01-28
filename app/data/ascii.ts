@@ -147,7 +147,7 @@ export const contactText = `
 
 I'm always open to interesting conversations and opportunities!
 
-  📧 Email:    emmanuelkoh.2022@scis.smu.edu.sg
+  📧 Email:    ejkoh2001@gmail.com
 
   🔗 LinkedIn: linkedin.com/in/emmanueljkoh
 

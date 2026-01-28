@@ -53,7 +53,7 @@ onUnmounted(() => {
         />
 
         <!-- Modal Content -->
-        <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-terminal-bg-secondary border border-terminal-border rounded-lg shadow-2xl">
+        <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-terminal-bg-secondary border border-terminal-border rounded-lg shadow-2xl">
           <!-- Header -->
           <div class="sticky top-0 flex items-start justify-between p-6 bg-terminal-bg-secondary/95 backdrop-blur-sm border-b border-terminal-border">
             <div>

@@ -49,18 +49,34 @@
 
 /* Command input */
 .terminal-input {
-  background: transparent;
-  border: none;
+  background: transparent !important;
+  border: none !important;
   color: var(--terminal-text);
   font-family: 'JetBrains Mono', monospace;
   font-size: 14px;
-  outline: none;
-  caret-color: var(--terminal-green);
+  outline: none !important;
+  caret-color: var(--terminal-green) !important;
   width: 100%;
+  box-shadow: none !important;
 }
 
 .terminal-input::placeholder {
   color: var(--terminal-text-subtle);
+}
+
+.terminal-input:focus {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Hide any autofill styling */
+.terminal-input:-webkit-autofill,
+.terminal-input:-webkit-autofill:hover,
+.terminal-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--terminal-bg) inset !important;
+  -webkit-text-fill-color: var(--terminal-text) !important;
+  caret-color: var(--terminal-green) !important;
 }
 
 /* Output styling */
@@ -87,6 +103,20 @@
 
 .terminal-output-muted {
   color: var(--terminal-text-muted);
+}
+
+/* ASCII box alignment fix for /contact, /about, /home */
+.whitespace-pre-wrap,
+.whitespace-pre {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .whitespace-pre-wrap,
+  .whitespace-pre {
+    font-size: 9px;
+  }
 }
 
 /* ASCII art styling */
@@ -194,7 +224,7 @@
   background-color: var(--terminal-bg-secondary);
   border: 1px solid var(--terminal-border);
   border-radius: 8px;
-  padding: 16px;
+  padding: 24px 20px 20px 24px;
   transition: all 0.2s ease;
 }
 

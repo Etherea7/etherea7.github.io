@@ -84,7 +84,7 @@ const closeModal = () => {
     </div>
 
     <!-- Detail Modal -->
-    <UiDetailModal
+    <DetailModal
       :show="showModal"
       :item="selectedExperience"
       @close="closeModal"

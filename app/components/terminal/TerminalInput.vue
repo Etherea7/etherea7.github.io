@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useCommands } from '~/composables/useCommands'
 
 const { executeCommand, getSuggestions, navigateHistory, tabComplete, resetHistoryIndex } = useCommands()
@@ -110,7 +110,7 @@ const focusInput = () => {
           @click="selectSuggestion(suggestion)"
           @mouseenter="selectedSuggestionIndex = index"
         >
-          <span class="command-name">/{{ suggestion.name }}</span>
+          <span class="command-name">/{{ suggestion.name }}&nbsp; - &nbsp;</span>
           <span class="command-desc">{{ suggestion.description }}</span>
         </button>
       </div>
@@ -131,18 +131,13 @@ const focusInput = () => {
         v-model="input"
         type="text"
         class="terminal-input flex-1"
+        style="background: transparent !important; border: none !important; outline: none !important; box-shadow: none !important; caret-color: #4ADE80;"
         placeholder="Type a command..."
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
         @keydown="handleKeydown"
       />
-
-      <!-- Cursor (shown when input is empty) -->
-      <span
-        v-if="!input"
-        class="text-terminal-green animate-cursor-blink"
-      >█</span>
     </form>
   </div>
 </template>

@@ -42,7 +42,7 @@ export const profile: ProfileData = {
     },
     {
       name: 'Email',
-      url: 'mailto:emmanuelkoh.2022@scis.smu.edu.sg',
+      url: 'mailto:ejkoh2001@gmail.com',
       icon: 'ph:envelope',
     },
   ],

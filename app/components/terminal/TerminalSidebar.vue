@@ -33,7 +33,7 @@ import { getTechIcon } from '~/data/techIcons'
     <!-- Status Badge -->
     <div class="flex justify-center">
       <div class="status-badge active">
-        <span>{{ profile.status.label }}</span>
+        <span>{{ profile.status.label }} </span>
         <span class="font-semibold">{{ profile.status.company }}</span>
       </div>
     </div>

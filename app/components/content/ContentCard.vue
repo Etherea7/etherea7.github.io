@@ -29,7 +29,7 @@ const colorClasses = {
 
 <template>
   <div
-    class="content-card card-hover"
+    class="content-card card-hover p-6"
     :class="[
       clickable && 'cursor-pointer',
       colorClasses[accentColor],
@@ -50,7 +50,7 @@ const colorClasses = {
 
     <!-- Tags -->
     <div v-if="tags.length > 0" class="flex flex-wrap gap-2 mt-4">
-      <UiTechIcon
+      <TechIcon
         v-for="tag in tags"
         :key="tag"
         :name="tag"
