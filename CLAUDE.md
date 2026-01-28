@@ -1,107 +1,169 @@
-# Emmanuel's Portfolio - Project Context
+# Emmanuel's Terminal Portfolio - Project Context
 
 ## Overview
-Personal portfolio website built with Nuxt 3, featuring a dual-personality mode toggle (Professional/Fun) with high-intensity scroll animations.
+Interactive terminal-based portfolio website built with Nuxt 3. Users navigate content by typing commands in a simulated terminal interface.
 
 ## Tech Stack
 - **Framework**: Nuxt 3 (Static Site Generation)
-- **Styling**: Tailwind CSS
-- **Animations**: GSAP + ScrollTrigger
+- **Styling**: Tailwind CSS with terminal theme
+- **Animations**: GSAP (typewriter, transitions)
 - **Deployment**: GitHub Pages via GitHub Actions
 
 ## Project Structure
 ```
 portfolio/
 ├── app/
-│   ├── pages/index.vue          # Main page (mode toggle switches content)
+│   ├── pages/index.vue              # Single page with terminal layout
 │   ├── components/
-│   │   ├── layout/              # Navbar, Footer, ModeToggle
-│   │   ├── ui/                  # BentoCard, TechBadge, ExpandableCard
-│   │   ├── sections/            # Professional mode sections
-│   │   └── fun/                 # Fun mode sections
+│   │   ├── terminal/                # Terminal UI components
+│   │   │   ├── TerminalLayout.vue   # Main split layout container
+│   │   │   ├── TerminalSidebar.vue  # Left profile panel
+│   │   │   ├── TerminalWindow.vue   # Right terminal area
+│   │   │   ├── TerminalInput.vue    # Command input with suggestions
+│   │   │   ├── TerminalOutput.vue   # History/output container
+│   │   │   ├── TerminalLine.vue     # Single output line
+│   │   │   └── TerminalWelcome.vue  # ASCII art welcome
+│   │   ├── content/                 # Content display components
+│   │   │   ├── ContentCard.vue      # Base card component
+│   │   │   ├── ProjectCard.vue      # Project display
+│   │   │   ├── ExperienceCard.vue   # Work experience
+│   │   │   ├── SkillsGrid.vue       # Skills by category
+│   │   │   └── InterestsDisplay.vue # Hobbies/interests
+│   │   └── ui/                      # Reusable UI components
+│   │       ├── TechIcon.vue         # Tech badge with icon
+│   │       ├── TypewriterText.vue   # Typing animation
+│   │       ├── SocialIcon.vue       # Social link button
+│   │       ├── CommandSuggestions.vue # Command dropdown
+│   │       └── DetailModal.vue      # Expanded details modal
 │   ├── composables/
-│   │   ├── useMode.ts           # Mode state management (professional/fun)
-│   │   └── useScrollAnimations.ts # GSAP animation helpers
+│   │   ├── useTerminal.ts           # Terminal state management
+│   │   ├── useCommands.ts           # Command parsing/execution
+│   │   └── useTypewriter.ts         # Typewriter animation
+│   ├── data/
+│   │   ├── resume.ts                # Experiences, projects, skills, interests
+│   │   ├── profile.ts               # Sidebar profile data
+│   │   ├── commands.ts              # Command definitions
+│   │   ├── techIcons.ts             # Tech to icon mapping
+│   │   └── ascii.ts                 # ASCII art content
 │   ├── plugins/
-│   │   └── gsap.client.ts       # GSAP initialization (client-only)
+│   │   └── gsap.client.ts           # GSAP initialization
 │   ├── layouts/
-│   │   └── default.vue          # Main layout wrapper
-│   └── assets/css/main.css      # Global styles, CSS variables
-├── public/                       # Static assets
-├── nuxt.config.ts               # Nuxt configuration
-├── tailwind.config.ts           # Tailwind theme
-└── .github/workflows/deploy.yml  # GitHub Pages deployment
+│   │   └── default.vue              # Minimal layout wrapper
+│   └── assets/css/
+│       ├── main.css                 # Terminal theme variables
+│       └── terminal.css             # CRT effects, animations
+├── public/images/                   # Profile image, assets
+├── docs/                            # Documentation
+│   ├── THEMING.md                   # Color/effect customization
+│   ├── CONTENT.md                   # Adding content guide
+│   └── COMPONENTS.md                # Component API reference
+├── nuxt.config.ts                   # Nuxt configuration
+├── tailwind.config.ts               # Tailwind theme
+└── .github/workflows/deploy.yml     # GitHub Pages deployment
 ```
+
+## Terminal Commands
+
+| Command | Aliases | Description |
+|---------|---------|-------------|
+| `/projects` | `/proj`, `/p` | Display projects |
+| `/work-experience` | `/exp`, `/work`, `/w` | Work history |
+| `/skills` | `/skill`, `/tech`, `/s` | Tech stack |
+| `/interests` | `/hobbies`, `/fun`, `/i` | Personal interests |
+| `/about` | `/me`, `/bio`, `/a` | About me |
+| `/contact` | `/email`, `/c` | Contact info |
+| `/home` | `/h`, `/start` | Return to welcome |
+| `/help` | `/?` | Show commands |
+| `/clear` | `/cls` | Clear terminal |
+
+### Easter Eggs
+- `/sudo` - Permission denied joke
+- `/matrix` - Matrix rain effect
+- `/coffee` - ASCII coffee cup
+- `/hack` - Fake hacking animation
+- `/vim` - Vim escape joke
 
 ## Design System
 
-### Colors
-- **Base**: Warm cream (#FAF7F2), Soft beige (#F0EBE3)
-- **Primary Accent**: Sage green (#9CAF88)
-- **Secondary Accent**: Soft cyan (#7EC8C8)
-- **Fun Mode Accents**: Turquoise (#40E0D0), Light coral (#F08080)
+### Colors (CSS Variables)
+- **Background**: `--terminal-bg` (#0D1117)
+- **Secondary**: `--terminal-bg-secondary` (#161B22)
+- **Green**: `--terminal-green` (#4ADE80)
+- **Cyan**: `--terminal-cyan` (#22D3EE)
+- **Text**: `--terminal-text` (#E6EDF3)
+- **Border**: `--terminal-border` (#30363D)
 
 ### Typography
-- **Display**: Space Grotesk (headings, body)
-- **Mono**: JetBrains Mono (code, tech elements)
-- **Pixel**: Silkscreen (accents, mode toggle - 8-bit feel)
+- **Terminal**: JetBrains Mono
+- **Pixel accents**: Silkscreen
 
-## Key Features
-1. **Mode Toggle**: Switch between Professional and Fun modes with animated transitions
-2. **Bento Grid**: Asymmetric card layout for experiences/projects
-3. **Scroll Animations**: GSAP ScrollTrigger for reveal animations
-4. **Expandable Cards**: Click to reveal detailed content
+### Visual Effects
+- Scanline overlay (CRT effect)
+- Text glow on terminal green
+- Blinking cursor
+- Typewriter text animation
 
 ## Commands
 ```bash
 npm run dev      # Development server (http://localhost:3000)
 npm run build    # Build for production
-npm run generate # Generate static files to .output/public/
+npm run generate # Generate static files
 npm run preview  # Preview production build
 ```
-
-## Deployment
-- Automatic via GitHub Actions on push to main
-- Static files served from GitHub Pages
-- Custom domain can be configured in repo Settings > Pages
-
-## Content Data
-- Experience/Project data hardcoded in section components
-- Images stored in public/images/
-- No CMS - edit Vue files directly for content changes
-
-## Animation Notes
-- GSAP initialized in `plugins/gsap.client.ts` (client-only)
-- ScrollTrigger for scroll-based animations
-- Mode transitions use Vue Transitions + GSAP
-- All animations respect `prefers-reduced-motion`
 
 ## Common Tasks
 
 ### Add new project
-Edit the `projects` array in `app/components/sections/ProjectsShowcase.vue`
+Edit `projects` array in `app/data/resume.ts`
 
 ### Add new experience
-Edit the `experiences` array in `app/components/sections/ExperienceGrid.vue`
+Edit `experiences` array in `app/data/resume.ts`
 
-### Change colors
-Update `tailwind.config.ts` theme.extend.colors and `assets/css/main.css` CSS variables
+### Add new skill
+1. Add to appropriate category in `skills` object in `app/data/resume.ts`
+2. Add icon mapping in `app/data/techIcons.ts` if new tech
 
-### Modify animations
-Check `app/composables/useScrollAnimations.ts` for reusable animation functions
+### Update profile
+Edit `app/data/profile.ts` for sidebar content
 
-### Update contact info
-Edit `app/components/layout/Footer.vue` socialLinks array
+### Change theme colors
+Edit CSS variables in `app/assets/css/main.css`
 
-## Mode Toggle Behavior
-- State managed in `app/composables/useMode.ts`
-- Toggle button in `app/components/layout/ModeToggle.vue`
-- Professional mode: Shows Experience, Projects, Skills sections
-- Fun mode: Shows Hobbies, Media, Fun Facts sections
-- Color palette shifts based on mode (CSS variables + Tailwind classes)
+### Add new command
+1. Add command definition in `app/data/commands.ts`
+2. Implement handler in `app/composables/useCommands.ts`
+
+### Modify ASCII art
+Edit `app/data/ascii.ts`
+
+## Layout Behavior
+
+### Desktop (>1024px)
+- Split layout: Sidebar (40%) + Terminal (60%)
+- After command: Sidebar (33%) + Content (67%)
+- Smooth width transitions
+
+### Tablet (768-1024px)
+- Collapsible sidebar with toggle button
+- Full-width terminal when collapsed
+
+### Mobile (<768px)
+- Sidebar hidden by default
+- Floating profile button opens drawer
+- Full-width terminal
+
+## Key Features
+1. **Command Input**: Type commands to navigate
+2. **Tab Completion**: Auto-complete commands
+3. **Command Suggestions**: Dropdown while typing
+4. **History Navigation**: Up/Down arrows for past commands
+5. **Typewriter Effect**: Animated text output
+6. **Modal Details**: Click cards for full details
+7. **Responsive Design**: Works on all screen sizes
 
 ## Important Notes
-- Node.js 20+ required for Nuxt 3
-- GSAP animations are client-side only (see `.client.ts` plugin)
-- GitHub Pages requires static generation (`npm run generate`)
-- All paths are relative (baseURL: '/')
+- Node.js 20+ required
+- GSAP animations are client-side only
+- GitHub Pages requires `npm run generate`
+- All animations respect `prefers-reduced-motion`
+- Profile image goes in `public/images/`

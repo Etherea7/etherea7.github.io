@@ -1,0 +1,53 @@
+<script setup lang="ts">
+import type { TerminalEntry } from '~/composables/useTerminal'
+
+const props = defineProps<{
+  entry: TerminalEntry
+}>()
+
+// Format timestamp
+const formatTime = (date: Date) => {
+  return date.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  })
+}
+</script>
+
+<template>
+  <div class="terminal-line font-mono text-sm">
+    <!-- Command Line -->
+    <div v-if="entry.type === 'command'" class="flex items-start gap-2">
+      <span class="terminal-prompt whitespace-nowrap">
+        <span class="text-terminal-cyan">visitor</span>@<span class="text-terminal-magenta">emmanuel.dev</span>
+        <span class="text-terminal-text-muted"> ~</span>
+        <span class="text-terminal-green"> $</span>
+      </span>
+      <span class="text-terminal-text">{{ entry.content }}</span>
+    </div>
+
+    <!-- Output Line -->
+    <div v-else-if="entry.type === 'output'" class="terminal-output whitespace-pre-wrap">
+      {{ entry.content }}
+    </div>
+
+    <!-- Error Line -->
+    <div v-else-if="entry.type === 'error'" class="terminal-output-error flex items-center gap-2">
+      <Icon name="ph:x-circle" size="16" />
+      <span>{{ entry.content }}</span>
+    </div>
+
+    <!-- System Line -->
+    <div v-else-if="entry.type === 'system'" class="terminal-output-muted flex items-center gap-2">
+      <Icon name="ph:info" size="16" class="text-terminal-cyan" />
+      <span>{{ entry.content }}</span>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.terminal-line {
+  line-height: 1.6;
+}
+</style>

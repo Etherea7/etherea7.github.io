@@ -1,13 +1,9 @@
 <script setup lang="ts">
-const { modeClass } = useMode()
+// Minimal layout wrapper - terminal handles its own layout
 </script>
 
 <template>
-  <div :class="['min-h-screen transition-colors duration-500', modeClass]">
-    <Navbar />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+  <div class="min-h-screen bg-terminal-bg text-terminal-text">
+    <slot />
   </div>
 </template>
