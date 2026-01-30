@@ -98,6 +98,7 @@ export function useCommands() {
 
       case 'clear':
         terminal.clearHistory()
+        terminal.setView('home')
         break
 
       // Easter eggs
