@@ -142,27 +142,38 @@
 
 /* Command suggestions dropdown */
 .command-suggestions {
-  background-color: var(--terminal-bg-secondary);
-  border: 1px solid var(--terminal-border);
-  border-radius: 4px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  background-color: rgba(22, 27, 34, 0.95);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  border-radius: 6px;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(74, 222, 128, 0.08);
+  backdrop-filter: blur(12px);
   overflow: hidden;
 }
 
 .command-suggestion-item {
   padding: 8px 12px;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-left 0.15s ease;
+  border-left: 2px solid transparent;
 }
 
 .command-suggestion-item:hover,
 .command-suggestion-item.selected {
-  background-color: var(--terminal-bg-elevated);
+  background-color: rgba(74, 222, 128, 0.08);
+  border-left: 2px solid var(--terminal-green);
 }
 
 .command-suggestion-item .command-name {
   color: var(--terminal-green);
-  font-weight: 500;
+  font-weight: 600;
+  text-shadow: 0 0 4px rgba(74, 222, 128, 0.3);
+}
+
+.command-suggestion-item:hover .command-name,
+.command-suggestion-item.selected .command-name {
+  text-shadow: 0 0 8px rgba(74, 222, 128, 0.5);
 }
 
 .command-suggestion-item .command-desc {

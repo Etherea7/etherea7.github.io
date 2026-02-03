@@ -34,7 +34,7 @@ export const commandHints = `
 
 export const helpText = `
 ╔══════════════════════════════════════════════════════════════════════╗
-║                         AVAILABLE COMMANDS                           ║
+║                          AVAILABLE COMMANDS                          ║
 ╠══════════════════════════════════════════════════════════════════════╣
 ║                                                                      ║
 ║  NAVIGATION                                                          ║
@@ -115,7 +115,7 @@ export const hackingLines = [
 
 export const aboutText = `
 ╔══════════════════════════════════════════════════════════════════════╗
-║                            ABOUT ME                                  ║
+║                               ABOUT ME                               ║
 ╚══════════════════════════════════════════════════════════════════════╝
 
 Hi! I'm Emmanuel Justin Koh, an AI/ML Engineer and Data Enthusiast based
@@ -142,7 +142,7 @@ if you'd like to connect!
 
 export const contactText = `
 ╔══════════════════════════════════════════════════════════════════════╗
-║                          GET IN TOUCH                                ║
+║                             GET IN TOUCH                             ║
 ╚══════════════════════════════════════════════════════════════════════╝
 
 I'm always open to interesting conversations and opportunities!

@@ -25,17 +25,14 @@ watch(input, (newValue) => {
 
 // Handle form submission
 const handleSubmit = () => {
-  if (showSuggestions.value && suggestions.value.length > 0) {
-    // Select highlighted suggestion
-    selectSuggestion(suggestions.value[selectedSuggestionIndex.value])
-    return
+  if (showSuggestions.value) {
+    showSuggestions.value = false
   }
 
   if (!input.value.trim()) return
 
   executeCommand(input.value)
   input.value = ''
-  showSuggestions.value = false
   resetHistoryIndex()
 }
 
@@ -69,7 +66,11 @@ const handleKeydown = (event: KeyboardEvent) => {
       input.value = tabComplete(input.value)
     }
   } else if (event.key === 'Escape') {
-    showSuggestions.value = false
+    if (showSuggestions.value) {
+      showSuggestions.value = false
+    } else {
+      input.value = ''
+    }
   }
 }
 

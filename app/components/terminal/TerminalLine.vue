@@ -28,7 +28,7 @@ const formatTime = (date: Date) => {
     </div>
 
     <!-- Output Line -->
-    <div v-else-if="entry.type === 'output'" class="terminal-output whitespace-pre-wrap">
+    <div v-else-if="entry.type === 'output'" class="terminal-output whitespace-pre">
       {{ entry.content }}
     </div>
 
