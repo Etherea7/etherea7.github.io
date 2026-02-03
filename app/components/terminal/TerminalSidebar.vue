@@ -33,7 +33,7 @@ import { getTechIcon } from '~/data/techIcons'
     <!-- Status Badge -->
     <div class="flex justify-center">
       <div class="status-badge active">
-        <span>{{ profile.status.label }} </span>
+        <span>{{ profile.status.label }}&nbsp;-&nbsp;</span>
         <span class="font-semibold">{{ profile.status.company }}</span>
       </div>
     </div>
@@ -68,12 +68,12 @@ import { getTechIcon } from '~/data/techIcons'
       </h3>
       <div class="flex flex-wrap gap-2">
         <div
-          v-for="skill in profile.topSkills"
+          v-for="(skill, index) in profile.topSkills"
           :key="skill"
           class="tech-badge"
         >
           <Icon :name="getTechIcon(skill).icon" size="14" :class="getTechIcon(skill).color" />
-          <span>{{ skill }}</span>
+          <span>&nbsp;{{ skill }}<span v-if="index < profile.topSkills.length - 1"> •</span></span>
         </div>
       </div>
     </div>
