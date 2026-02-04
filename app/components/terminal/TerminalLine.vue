@@ -1,9 +1,22 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { TerminalEntry } from '~/composables/useTerminal'
 
 const props = defineProps<{
   entry: TerminalEntry
 }>()
+
+const parsedContent = computed(() => {
+  if (props.entry.type !== 'output') return []
+  
+  const urlRegex = /(https?:\/\/[^\s]+)/g
+  const parts = props.entry.content.split(urlRegex)
+  
+  return parts.map(part => ({
+    text: part,
+    isUrl: /^(https?:\/\/[^\s]+)$/.test(part)
+  }))
+})
 
 // Format timestamp
 const formatTime = (date: Date) => {
@@ -29,7 +42,16 @@ const formatTime = (date: Date) => {
 
     <!-- Output Line -->
     <div v-else-if="entry.type === 'output'" class="terminal-output whitespace-pre">
-      {{ entry.content }}
+      <template v-for="(part, index) in parsedContent" :key="index">
+        <a 
+          v-if="part.isUrl" 
+          :href="part.text" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="text-terminal-cyan hover:underline"
+        >{{ part.text }}</a>
+        <span v-else>{{ part.text }}</span>
+      </template>
     </div>
 
     <!-- Error Line -->
