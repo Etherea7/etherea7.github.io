@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import { useCommands } from '~/composables/useCommands'
 
 const { executeCommand, getSuggestions, navigateHistory, tabComplete, resetHistoryIndex } = useCommands()
@@ -8,6 +8,7 @@ const input = ref('')
 const inputRef = ref<HTMLInputElement | null>(null)
 const showSuggestions = ref(false)
 const selectedSuggestionIndex = ref(0)
+const cursorPosition = ref(0)
 
 // Get matching suggestions
 const suggestions = computed(() => {
@@ -21,7 +22,17 @@ const suggestions = computed(() => {
 watch(input, (newValue) => {
   showSuggestions.value = newValue.startsWith('/') && suggestions.value.length > 0
   selectedSuggestionIndex.value = 0
+  // Update cursor position on input change
+  nextTick(() => {
+    updateCursorPosition()
+  })
 })
+
+const updateCursorPosition = () => {
+  if (inputRef.value) {
+    cursorPosition.value = inputRef.value.selectionStart || 0
+  }
+}
 
 // Handle form submission
 const handleSubmit = () => {
@@ -33,11 +44,15 @@ const handleSubmit = () => {
 
   executeCommand(input.value)
   input.value = ''
+  cursorPosition.value = 0
   resetHistoryIndex()
 }
 
 // Handle keyboard navigation
 const handleKeydown = (event: KeyboardEvent) => {
+  // Defer cursor update to next tick to capture new position after keypress
+  setTimeout(updateCursorPosition, 0)
+
   if (event.key === 'ArrowUp') {
     event.preventDefault()
     if (showSuggestions.value && suggestions.value.length > 0) {
@@ -46,7 +61,16 @@ const handleKeydown = (event: KeyboardEvent) => {
     } else {
       // Navigate command history
       const historyCommand = navigateHistory('up')
-      if (historyCommand) input.value = historyCommand
+      if (historyCommand !== null) {
+        input.value = historyCommand
+        // Move cursor to end
+        nextTick(() => {
+          if (inputRef.value) {
+            inputRef.value.selectionStart = inputRef.value.selectionEnd = input.value.length
+            updateCursorPosition()
+          }
+        })
+      }
     }
   } else if (event.key === 'ArrowDown') {
     event.preventDefault()
@@ -56,20 +80,37 @@ const handleKeydown = (event: KeyboardEvent) => {
     } else {
       // Navigate command history
       const historyCommand = navigateHistory('down')
-      input.value = historyCommand
+      // historyCommand can be null if we go back to the empty input
+      input.value = historyCommand || ''
+      nextTick(() => {
+        if (inputRef.value) {
+          inputRef.value.selectionStart = inputRef.value.selectionEnd = input.value.length
+          updateCursorPosition()
+        }
+      })
     }
   } else if (event.key === 'Tab') {
     event.preventDefault()
     if (suggestions.value.length > 0) {
       selectSuggestion(suggestions.value[selectedSuggestionIndex.value])
     } else {
-      input.value = tabComplete(input.value)
+      const completed = tabComplete(input.value)
+      if (completed !== input.value) {
+        input.value = completed
+        nextTick(() => {
+           if (inputRef.value) {
+             inputRef.value.selectionStart = inputRef.value.selectionEnd = input.value.length
+             updateCursorPosition()
+           }
+        })
+      }
     }
   } else if (event.key === 'Escape') {
     if (showSuggestions.value) {
       showSuggestions.value = false
     } else {
       input.value = ''
+      cursorPosition.value = 0
     }
   }
 }
@@ -79,6 +120,12 @@ const selectSuggestion = (suggestion: { name: string }) => {
   input.value = `/${suggestion.name}`
   showSuggestions.value = false
   inputRef.value?.focus()
+  nextTick(() => {
+    if (inputRef.value) {
+      inputRef.value.selectionStart = inputRef.value.selectionEnd = input.value.length
+      updateCursorPosition()
+    }
+  })
 }
 
 // Focus input on mount
@@ -117,28 +164,39 @@ const focusInput = () => {
       </div>
     </Transition>
 
-    <!-- Input Line -->
-    <form @submit.prevent="handleSubmit" class="flex items-center gap-2">
+    <!-- Interactive Input Line -->
+    <form @submit.prevent="handleSubmit" class="flex items-center gap-2 relative">
       <!-- Prompt -->
-      <span class="terminal-prompt whitespace-nowrap">
+      <span class="terminal-prompt whitespace-nowrap select-none">
         <span class="terminal-prompt-user">visitor</span>@<span class="text-terminal-cyan">emmanuel.dev</span>
         <span class="terminal-prompt-path"> ~</span>
         <span class="terminal-prompt-symbol"> $</span>
       </span>
 
-      <!-- Input Field -->
-      <input
-        ref="inputRef"
-        v-model="input"
-        type="text"
-        class="terminal-input flex-1"
-        style="background: transparent !important; border: none !important; outline: none !important; box-shadow: none !important; caret-color: #4ADE80;"
-        placeholder="Type a command..."
-        autocomplete="off"
-        autocapitalize="off"
-        spellcheck="false"
-        @keydown="handleKeydown"
-      />
+      <!-- Container for Input and Visuals -->
+      <div class="relative flex-1 group">
+          <!-- Visual Layer (What user sees) -->
+          <div class="absolute inset-0 pointer-events-none flex font-mono text-[14px] leading-normal overflow-hidden whitespace-pre">
+              <span class="text-terminal-text">{{ input.slice(0, cursorPosition) }}</span>
+              <span class="text-terminal-green animate-cursor-blink">█</span>
+              <span class="text-terminal-text">{{ input.slice(cursorPosition) }}</span>
+          </div>
+
+          <!-- Real Input (Invisible but interactive) -->
+          <input
+            ref="inputRef"
+            v-model="input"
+            type="text"
+            class="w-full opacity-0 cursor-text caret-transparent bg-transparent border-none outline-none p-0 m-0 font-mono text-[14px]"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            @keydown="handleKeydown"
+            @input="updateCursorPosition"
+            @click="updateCursorPosition"
+            @select="updateCursorPosition"
+          />
+      </div>
     </form>
   </div>
 </template>

@@ -53,10 +53,10 @@ const quickCommands = [
     </div>
 
     <!-- Blinking Cursor Line -->
-    <div class="flex items-center gap-2 animate-fade-in" style="animation-delay: 0.6s">
+    <!-- <div class="flex items-center gap-2 animate-fade-in" style="animation-delay: 0.6s">
       <span class="text-terminal-text-subtle text-sm">Ready for input</span>
       <span class="text-terminal-green animate-cursor-blink">█</span>
-    </div>
+    </div> -->
   </div>
 </template>
 
