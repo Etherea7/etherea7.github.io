@@ -110,6 +110,27 @@ export const commands: Command[] = [
     usage: '/vim',
     category: 'easter-egg',
   },
+  {
+    name: 'neofetch',
+    aliases: ['neowof', 'fetch'],
+    description: 'Display system information',
+    usage: '/neofetch',
+    category: 'easter-egg',
+  },
+  {
+    name: 'snake',
+    aliases: ['game', 'play'],
+    description: 'Play a game of snake',
+    usage: '/snake',
+    category: 'easter-egg',
+  },
+  {
+    name: 'theme',
+    aliases: ['colors', 'style'],
+    description: 'Change terminal theme (default, ubuntu, matrix, cyberpunk)',
+    usage: '/theme [name]',
+    category: 'utility',
+  },
 ]
 
 // Get all command names and aliases for matching

@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { profile } from '~/data/profile'
 import { getTechIcon } from '~/data/techIcons'
+
+const showImageModal = ref(false)
 </script>
 
 <template>
@@ -12,7 +15,10 @@ import { getTechIcon } from '~/data/techIcons'
         <img
           :src="profile.profileImage"
           :alt="profile.name"
-          class="w-24 h-24 rounded-full border-2 border-terminal-green object-cover"
+          class="w-24 h-24 rounded-full border-2 border-terminal-green object-cover cursor-pointer hover:border-terminal-cyan hover:scale-105 transition-all duration-200"
+          style="cursor: pointer;"
+          title="Click to enlarge"
+          @click="showImageModal = true"
           @error="(e) => (e.target as HTMLImageElement).src = 'https://api.dicebear.com/7.x/initials/svg?seed=' + profile.name"
         />
         <div
@@ -92,5 +98,13 @@ import { getTechIcon } from '~/data/techIcons'
     <div class="text-xs text-terminal-text-subtle font-mono">
       <span class="text-terminal-green">visitor</span>@<span class="text-terminal-cyan">emmanuel.dev</span>
     </div>
+
+    <!-- Image Modal -->
+    <ImageModal
+      :show="showImageModal"
+      :src="profile.profileImage"
+      :alt="profile.name"
+      @close="showImageModal = false"
+    />
   </div>
 </template>

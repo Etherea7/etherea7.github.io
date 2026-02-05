@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { useTerminal } from '~/composables/useTerminal'
 
-const { hasContent, sidebarExpanded } = useTerminal()
+const { hasContent, sidebarExpanded, theme } = useTerminal()
 
 // Mobile drawer state
 const showMobileDrawer = ref(false)
@@ -17,7 +17,7 @@ const closeDrawer = () => {
 </script>
 
 <template>
-  <div class="terminal-scanlines h-screen flex bg-terminal-bg overflow-hidden">
+  <div class="terminal-scanlines h-screen flex bg-terminal-bg overflow-hidden" :class="theme !== 'default' ? `theme-${theme}` : ''">
     <!-- Desktop Sidebar -->
     <aside
       class="hidden lg:flex flex-col bg-terminal-bg-secondary border-r border-terminal-border transition-all duration-500 ease-out overflow-hidden"

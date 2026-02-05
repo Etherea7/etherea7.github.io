@@ -24,9 +24,17 @@
   border-radius: 50%;
 }
 
-.terminal-header-dot.red { background-color: #FF5F56; }
-.terminal-header-dot.yellow { background-color: #FFBD2E; }
-.terminal-header-dot.green { background-color: #27C93F; }
+.terminal-header-dot.red {
+  background-color: #FF5F56;
+}
+
+.terminal-header-dot.yellow {
+  background-color: #FFBD2E;
+}
+
+.terminal-header-dot.green {
+  background-color: #27C93F;
+}
 
 /* Terminal prompt styling */
 .terminal-prompt {
@@ -113,6 +121,7 @@
 }
 
 @media (max-width: 640px) {
+
   .whitespace-pre-wrap,
   .whitespace-pre {
     font-size: 9px;
@@ -204,8 +213,13 @@
 }
 
 @keyframes matrix-fall {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100vh);
+  }
 }
 
 /* Typing indicator */
@@ -222,12 +236,25 @@
   animation: typing-bounce 1.4s ease-in-out infinite;
 }
 
-.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
-.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
 
 @keyframes typing-bounce {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-4px); }
+
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(-4px);
+  }
 }
 
 /* Content card styling */
@@ -280,8 +307,15 @@
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
 }
 
 /* Tech badge */
@@ -311,10 +345,100 @@
 }
 
 .mobile-drawer-backdrop {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(4px);
+}
+
+.mobile-drawer-content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 85%;
+  max-width: 320px;
+  background-color: var(--terminal-bg-secondary);
+  border-right: 1px solid var(--terminal-border);
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+/* ... existing styles ... */
+
+/* Themes */
+.theme-matrix {
+  --terminal-bg: #000000;
+  --terminal-bg-secondary: #0a0a0a;
+  --terminal-bg-elevated: #111111;
+  --terminal-green: #00ff41;
+  --terminal-green-dim: #008f11;
+  --terminal-cyan: #00ff41;
+  --terminal-yellow: #008f11;
+  --terminal-magenta: #003b00;
+  --terminal-orange: #00ff41;
+  --terminal-red: #00ff41;
+  --terminal-text: #00ff41;
+  --terminal-text-muted: #008f11;
+  --terminal-text-subtle: #003b00;
+  --terminal-border: #003b00;
+  --terminal-green-glow: rgba(0, 255, 65, 0.7);
+}
+
+.theme-ubuntu {
+  --terminal-bg: #300a24;
+  --terminal-bg-secondary: #2c001e;
+  --terminal-bg-elevated: #4e1a3d;
+  --terminal-green: #5E2750;
+  /* Ubuntu purple instead of green for accents */
+  --terminal-green-dim: #77216F;
+  --terminal-cyan: #E95420;
+  /* Ubuntu orange */
+  --terminal-yellow: #AEA79F;
+  --terminal-magenta: #DD4814;
+  --terminal-orange: #E95420;
+  --terminal-red: #C70039;
+  --terminal-text: #FFFFFF;
+  --terminal-text-muted: #AEA79F;
+  --terminal-text-subtle: #5E2750;
+  --terminal-border: #77216F;
+  --terminal-green-glow: rgba(233, 84, 32, 0.3);
+}
+
+.theme-cyberpunk {
+  --terminal-bg: #0b0c15;
+  --terminal-bg-secondary: #161821;
+  --terminal-bg-elevated: #212332;
+  --terminal-green: #fceea7;
+  /* Yellow */
+  --terminal-green-dim: #fceea7;
+  --terminal-cyan: #00ff9f;
+  --terminal-yellow: #f82d97;
+  /* Pink */
+  --terminal-magenta: #bd93f9;
+  --terminal-orange: #ffb86c;
+  --terminal-red: #ff5555;
+  --terminal-text: #00ff9f;
+  --terminal-text-muted: #6272a4;
+  --terminal-text-subtle: #44475a;
+  --terminal-border: #f82d97;
+  --terminal-green-glow: rgba(0, 255, 159, 0.5);
+}
+
+.theme-retro {
+  --terminal-bg: #1d1f21;
+  --terminal-bg-secondary: #282a2e;
+  --terminal-bg-elevated: #373b41;
+  --terminal-green: #b5bd68;
+  --terminal-green-dim: #8c9440;
+  --terminal-cyan: #8abeb7;
+  --terminal-yellow: #f0c674;
+  --terminal-magenta: #b294bb;
+  --terminal-orange: #de935f;
+  --terminal-red: #cc6666;
+  --terminal-text: #c5c8c6;
+  --terminal-text-muted: #969896;
+  --terminal-text-subtle: #373b41;
+  --terminal-border: #282a2e;
+  --terminal-green-glow: rgba(181, 189, 104, 0.3);
 }
 
 .mobile-drawer-content {

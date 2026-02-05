@@ -1,4 +1,6 @@
-import { ref } from 'vue'
+import { ref, markRaw } from 'vue'
+import TerminalNeofetch from '~/components/terminal/TerminalNeofetch.vue'
+import TerminalSnake from '~/components/terminal/TerminalSnake.vue'
 import { useTerminal } from './useTerminal'
 import { commands, findCommand, getCommandSuggestions, type Command } from '~/data/commands'
 import {
@@ -51,11 +53,12 @@ export function useCommands() {
     }
 
     // Execute command based on name
-    await handleCommand(cmd)
+    const args = parts.slice(1)
+    await handleCommand(cmd, args)
   }
 
   // Handle specific commands
-  const handleCommand = async (cmd: Command) => {
+  const handleCommand = async (cmd: Command, args: string[] = []) => {
     switch (cmd.name) {
       case 'home':
         terminal.clearHistory()
@@ -122,13 +125,47 @@ export function useCommands() {
         await runHackingEffect()
         break
 
+      case 'neofetch':
+        // Dynamic import to avoid circular dependencies if any, though explicit import is better
+        // We will assume explicit imports at top of file
+        terminal.addOutput('', markRaw(TerminalNeofetch))
+        break
+
+      case 'snake':
+        terminal.addOutput('', markRaw(TerminalSnake))
+        break
+
+      case 'theme':
+        const themeName = args[0] || 'list'
+        handleThemeCommand(themeName)
+        break
+
       default:
         terminal.addError(`Command handler not implemented: ${cmd.name}`)
     }
   }
 
+  // Theme handler
+  const handleThemeCommand = (themeName: string) => {
+    const validThemes = ['default', 'ubuntu', 'matrix', 'cyberpunk', 'retro']
+
+    if (themeName === 'list') {
+      terminal.addSystem(`Available themes: ${validThemes.join(', ')}`)
+      return
+    }
+
+    if (validThemes.includes(themeName)) {
+      terminal.setTheme(themeName)
+      terminal.addSystem(`Theme changed to: ${themeName}`)
+    } else {
+      terminal.addError(`Unknown theme: ${themeName}`)
+      terminal.addSystem(`Available themes: ${validThemes.join(', ')}`)
+    }
+  }
+
   // Matrix effect
   const runMatrixEffect = async () => {
+    terminal.setTheme('matrix')
     terminal.addSystem('Entering the Matrix...')
     // The actual matrix animation would be handled by a component
     // This just triggers the state
@@ -138,12 +175,15 @@ export function useCommands() {
 
   // Hacking effect
   const runHackingEffect = async () => {
+    terminal.setTheme('matrix')
     terminal.setTyping(true)
     for (const line of hackingLines) {
       terminal.addSystem(line)
-      await sleep(500)
+      await sleep(100)
     }
     terminal.setTyping(false)
+    terminal.addSystem('Access Granted.')
+    setTimeout(() => terminal.setTheme('default'), 2000)
   }
 
   // Get suggestions for autocomplete

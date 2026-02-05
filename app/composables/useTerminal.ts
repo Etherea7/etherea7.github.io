@@ -16,6 +16,7 @@ const history = ref<TerminalEntry[]>([])
 const currentView = ref<ViewType>('home')
 const isTyping = ref(false)
 const sidebarExpanded = ref(true)
+const theme = ref('default')
 
 let entryIdCounter = 0
 
@@ -93,6 +94,7 @@ export function useTerminal() {
     isTyping.value = value
   }
 
+
   return {
     // State
     history,
@@ -100,6 +102,7 @@ export function useTerminal() {
     isTyping,
     sidebarExpanded,
     hasContent,
+    theme,
 
     // Actions
     addEntry,
@@ -111,5 +114,6 @@ export function useTerminal() {
     setView,
     toggleSidebar,
     setTyping,
+    setTheme: (newTheme: string) => theme.value = newTheme,
   }
 }

@@ -5,6 +5,11 @@ export default defineNuxtConfig({
   // Use app directory structure
   srcDir: 'app',
 
+  // Explicitly configure directories
+  dir: {
+    public: '../public'  // Relative to srcDir
+  },
+
   // Modules
   modules: [
     '@nuxtjs/tailwindcss',
@@ -50,7 +55,7 @@ export default defineNuxtConfig({
   app: {
     baseURL: process.env.GITHUB_ACTIONS ? '/emmanuel-j-koh-website/' : '/',
     head: {
-      title: 'Emmanuel Justin Koh - Terminal Portfolio',
+      title: "Emmanuel's Portfolio",
       htmlAttrs: {
         lang: 'en',
       },
@@ -61,7 +66,7 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#0D1117' },
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
       ],
     },
   },

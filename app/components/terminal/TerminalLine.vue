@@ -40,6 +40,11 @@ const formatTime = (date: Date) => {
       <span class="text-terminal-text">{{ entry.content }}</span>
     </div>
 
+    <!-- Component Line -->
+    <div v-if="entry.component" class="terminal-component mt-2 mb-2">
+      <component :is="entry.component" />
+    </div>
+
     <!-- Output Line -->
     <div v-else-if="entry.type === 'output'" class="terminal-output whitespace-pre">
       <template v-for="(part, index) in parsedContent" :key="index">
