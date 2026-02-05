@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { profile } from '~/data/profile'
 import { getTechIcon } from '~/data/techIcons'
 
 const showImageModal = ref(false)
+
+// Get proper asset URL accounting for baseURL (needed for GitHub Pages)
+const profileImageUrl = computed(() => useAssetUrl(profile.profileImage))
 </script>
 
 <template>
@@ -13,7 +16,7 @@ const showImageModal = ref(false)
       <!-- Profile Image -->
       <div class="relative inline-block mb-4">
         <img
-          :src="profile.profileImage"
+          :src="profileImageUrl"
           :alt="profile.name"
           class="w-24 h-24 rounded-full border-2 border-terminal-green object-cover cursor-pointer hover:border-terminal-cyan hover:scale-105 transition-all duration-200"
           style="cursor: pointer;"
@@ -102,7 +105,7 @@ const showImageModal = ref(false)
     <!-- Image Modal -->
     <ImageModal
       :show="showImageModal"
-      :src="profile.profileImage"
+      :src="profileImageUrl"
       :alt="profile.name"
       @close="showImageModal = false"
     />

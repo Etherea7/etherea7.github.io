@@ -66,7 +66,7 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#0D1117' },
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/x-icon', href: (process.env.GITHUB_ACTIONS ? '/emmanuel-j-koh-website' : '') + '/favicon.ico' },
       ],
     },
   },
