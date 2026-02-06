@@ -48,8 +48,8 @@ watch(
       </div>
     </div>
 
-    <!-- Input Area (Sticky) -->
-    <div class="sticky bottom-0 bg-terminal-bg border-t border-terminal-border">
+    <!-- Input Area -->
+    <div class="flex-shrink-0 border-t border-terminal-border bg-terminal-bg">
       <TerminalInput />
     </div>
   </div>

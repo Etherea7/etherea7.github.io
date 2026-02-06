@@ -141,63 +141,74 @@ const focusInput = () => {
 
 <template>
   <div
-    class="relative p-4"
+    class="relative px-4 py-3"
     @click="focusInput"
   >
-    <!-- Command Suggestions -->
-    <Transition name="fade">
-      <div
-        v-if="showSuggestions && suggestions.length > 0"
-        class="absolute bottom-full left-4 right-4 mb-2 command-suggestions max-h-48 overflow-y-auto"
-      >
-        <button
-          v-for="(suggestion, index) in suggestions"
-          :key="suggestion.name"
-          class="command-suggestion-item w-full text-left flex items-center"
-          :class="{ selected: index === selectedSuggestionIndex }"
-          @click="selectSuggestion(suggestion)"
-          @mouseenter="selectedSuggestionIndex = index"
+    <!-- Floating Command Bar Container -->
+    <div class="max-w-3xl mx-auto relative group">
+      <!-- Command Suggestions -->
+      <Transition name="fade">
+        <div
+          v-if="showSuggestions && suggestions.length > 0"
+          class="absolute bottom-full left-0 right-0 mb-3 command-suggestions max-h-48 overflow-y-auto"
         >
-          <span class="command-name">/{{ suggestion.name }}&nbsp; - &nbsp;</span>
-          <span class="command-desc">{{ suggestion.description }}</span>
-        </button>
-      </div>
-    </Transition>
+          <button
+            v-for="(suggestion, index) in suggestions"
+            :key="suggestion.name"
+            class="command-suggestion-item w-full text-left flex items-center"
+            :class="{ selected: index === selectedSuggestionIndex }"
+            @click="selectSuggestion(suggestion)"
+            @mouseenter="selectedSuggestionIndex = index"
+          >
+            <span class="command-name">/{{ suggestion.name }}&nbsp; - &nbsp;</span>
+            <span class="command-desc">{{ suggestion.description }}</span>
+          </button>
+        </div>
+      </Transition>
 
-    <!-- Interactive Input Line -->
-    <form @submit.prevent="handleSubmit" class="flex items-center gap-2 relative">
-      <!-- Prompt -->
-      <span class="terminal-prompt whitespace-nowrap select-none">
-        <span class="terminal-prompt-user">visitor</span>@<span class="text-terminal-cyan">emmanuel.dev</span>
-        <span class="terminal-prompt-path"> ~</span>
-        <span class="terminal-prompt-symbol"> $</span>
-      </span>
+      <!-- Input Box -->
+      <div 
+        class="relative bg-terminal-bg-secondary border border-terminal-border rounded-xl shadow-lg transition-all duration-300 group-hover:border-terminal-green/50 group-hover:shadow-[0_0_15px_rgba(74,222,128,0.1)]"
+      >
+        <form @submit.prevent="handleSubmit" class="flex items-center gap-3 px-4 py-3">
+          <!-- Prompt -->
+          <span class="terminal-prompt whitespace-nowrap select-none flex items-center gap-2 text-sm">
+            <span class="text-terminal-green">➜</span>
+            <span class="terminal-prompt-path">~</span>
+          </span>
 
-      <!-- Container for Input and Visuals -->
-      <div class="relative flex-1 group">
-          <!-- Visual Layer (What user sees) -->
-          <div class="absolute inset-0 pointer-events-none flex font-mono text-[14px] leading-normal overflow-hidden whitespace-pre">
-              <span class="text-terminal-text">{{ input.slice(0, cursorPosition) }}</span>
-              <span class="text-terminal-green animate-cursor-blink">█</span>
-              <span class="text-terminal-text">{{ input.slice(cursorPosition) }}</span>
+          <!-- Container for Input and Visuals -->
+          <div class="relative flex-1">
+              <!-- Visual Layer (What user sees) -->
+              <div class="absolute inset-0 pointer-events-none flex font-mono text-[16px] leading-normal overflow-hidden whitespace-pre items-center">
+                  <span class="text-terminal-text">{{ input.slice(0, cursorPosition) }}</span>
+                  <span class="text-terminal-green animate-cursor-blink text-[1.1em] leading-none -mt-1">█</span>
+                  <span class="text-terminal-text">{{ input.slice(cursorPosition) }}</span>
+              </div>
+
+              <!-- Real Input (Invisible but interactive) -->
+              <input
+                ref="inputRef"
+                v-model="input"
+                type="text"
+                class="w-full opacity-0 cursor-text caret-transparent bg-transparent border-none outline-none p-0 m-0 font-mono text-[16px] h-6"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                @keydown="handleKeydown"
+                @input="updateCursorPosition"
+                @click="updateCursorPosition"
+                @select="updateCursorPosition"
+              />
           </div>
-
-          <!-- Real Input (Invisible but interactive) -->
-          <input
-            ref="inputRef"
-            v-model="input"
-            type="text"
-            class="w-full opacity-0 cursor-text caret-transparent bg-transparent border-none outline-none p-0 m-0 font-mono text-[14px]"
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-            @keydown="handleKeydown"
-            @input="updateCursorPosition"
-            @click="updateCursorPosition"
-            @select="updateCursorPosition"
-          />
+          
+          <!-- Return/Enter Hint -->
+          <div class="text-terminal-text-muted text-xs font-mono opacity-50 hidden sm:block">
+            ↩
+          </div>
+        </form>
       </div>
-    </form>
+    </div>
   </div>
 </template>
 
