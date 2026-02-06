@@ -37,11 +37,11 @@ const formatTime = (date: Date) => {
         <span class="text-terminal-text-muted"> ~</span>
         <span class="text-terminal-green"> $</span>
       </span>
-      <span class="text-terminal-text">{{ entry.content }}</span>
+      <span class="text-terminal-green">{{ entry.content }}</span>
     </div>
 
     <!-- Component Line -->
-    <div v-if="entry.component" class="terminal-component mt-2 mb-2">
+    <div v-if="entry.component" class="terminal-component mt-4 mb-4">
       <component :is="entry.component" />
     </div>
 

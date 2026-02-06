@@ -1,12 +1,16 @@
 import { ref, markRaw } from 'vue'
 import TerminalNeofetch from '~/components/terminal/TerminalNeofetch.vue'
 import TerminalSnake from '~/components/terminal/TerminalSnake.vue'
+import ContentProjectsGrid from '~/components/content/ContentProjectsGrid.vue'
+import ContentExperienceList from '~/components/content/ContentExperienceList.vue'
+import ContentSkillsGrid from '~/components/content/ContentSkillsGrid.vue'
+import ContentInterestsDisplay from '~/components/content/ContentInterestsDisplay.vue'
+import ContentAbout from '~/components/content/ContentAbout.vue'
+import ContentContact from '~/components/content/ContentContact.vue'
+import ContentHelp from '~/components/content/ContentHelp.vue'
 import { useTerminal } from './useTerminal'
 import { commands, findCommand, getCommandSuggestions, type Command } from '~/data/commands'
 import {
-  helpText,
-  aboutText,
-  contactText,
   coffeeArt,
   sudoResponse,
   vimResponse,
@@ -67,36 +71,37 @@ export function useCommands() {
 
       case 'projects':
         terminal.setView('projects')
-        terminal.addOutput('Loading projects...')
+        terminal.addOutput('', markRaw(ContentProjectsGrid))
         break
 
       case 'work-experience':
         terminal.setView('experience')
-        terminal.addOutput('Loading work experience...')
+        terminal.addOutput('', markRaw(ContentExperienceList))
         break
 
       case 'skills':
         terminal.setView('skills')
-        terminal.addOutput('Loading skills...')
+        terminal.addOutput('', markRaw(ContentSkillsGrid))
         break
 
       case 'interests':
         terminal.setView('interests')
-        terminal.addOutput('Loading interests...')
+        terminal.addOutput('', markRaw(ContentInterestsDisplay))
         break
 
       case 'about':
         terminal.setView('about')
-        terminal.addOutput(aboutText)
+        terminal.addOutput('', markRaw(ContentAbout))
         break
 
       case 'contact':
         terminal.setView('contact')
-        terminal.addOutput(contactText)
+        terminal.addOutput('', markRaw(ContentContact))
         break
 
       case 'help':
-        terminal.addOutput(helpText)
+        terminal.setView('help')
+        terminal.addOutput('', markRaw(ContentHelp))
         break
 
       case 'clear':

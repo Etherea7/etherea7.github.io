@@ -205,6 +205,165 @@ export const techIcons: Record<string, TechIconMapping> = {
     color: 'text-red-400',
   },
 
+  // AI/ML Tools
+  'MediaPipe': {
+    name: 'MediaPipe',
+    icon: 'simple-icons:google',
+    color: 'text-blue-400',
+  },
+  'T5': {
+    name: 'T5',
+    icon: 'ph:brain-duotone',
+    color: 'text-orange-400',
+  },
+  'FastAPI': {
+    name: 'FastAPI',
+    icon: 'simple-icons:fastapi',
+    color: 'text-teal-400',
+  },
+  'Hugging Face': {
+    name: 'Hugging Face',
+    icon: 'simple-icons:huggingface',
+    color: 'text-yellow-400',
+  },
+  'MCP': {
+    name: 'MCP',
+    icon: 'ph:plugs-connected-duotone',
+    color: 'text-green-400',
+  },
+  'Ollama': {
+    name: 'Ollama',
+    icon: 'ph:robot-duotone',
+    color: 'text-white',
+  },
+  'Claude Code': {
+    name: 'Claude Code',
+    icon: 'ph:terminal-duotone',
+    color: 'text-orange-400',
+  },
+
+  // AWS Services
+  'AWS S3': {
+    name: 'AWS S3',
+    icon: 'logos:aws-s3',
+    color: 'text-green-500',
+  },
+  'AWS Glue': {
+    name: 'AWS Glue',
+    icon: 'logos:aws',
+    color: 'text-purple-400',
+  },
+  'Amazon Athena': {
+    name: 'Amazon Athena',
+    icon: 'logos:aws',
+    color: 'text-purple-500',
+  },
+  'Amazon SageMaker': {
+    name: 'Amazon SageMaker',
+    icon: 'logos:aws',
+    color: 'text-green-400',
+  },
+  'Amazon QuickSight': {
+    name: 'Amazon QuickSight',
+    icon: 'logos:aws',
+    color: 'text-blue-300',
+  },
+
+  // Databases & ORMs
+  'PostgreSQL': {
+    name: 'PostgreSQL',
+    icon: 'logos:postgresql',
+    color: 'text-blue-400',
+  },
+  'Prisma': {
+    name: 'Prisma',
+    icon: 'simple-icons:prisma',
+    color: 'text-white',
+  },
+  'DuckDB': {
+    name: 'DuckDB',
+    icon: 'ph:database-duotone',
+    color: 'text-yellow-500',
+  },
+  'SQLite': {
+    name: 'SQLite',
+    icon: 'simple-icons:sqlite',
+    color: 'text-blue-400',
+  },
+
+  // DevOps & Infrastructure
+  'Vercel': {
+    name: 'Vercel',
+    icon: 'logos:vercel-icon',
+    color: 'text-white',
+  },
+  'GitHub Actions': {
+    name: 'GitHub Actions',
+    icon: 'simple-icons:githubactions',
+    color: 'text-blue-400',
+  },
+  'SonarQube': {
+    name: 'SonarQube',
+    icon: 'simple-icons:sonarqube',
+    color: 'text-blue-500',
+  },
+  'Jira': {
+    name: 'Jira',
+    icon: 'logos:jira',
+    color: 'text-blue-500',
+  },
+
+  // Backend Frameworks & Tools
+  'Node.js': {
+    name: 'Node.js',
+    icon: 'logos:nodejs-icon',
+    color: 'text-green-500',
+  },
+  'Express': {
+    name: 'Express',
+    icon: 'simple-icons:express',
+    color: 'text-white',
+  },
+  'Go': {
+    name: 'Go',
+    icon: 'logos:go',
+    color: 'text-cyan-400',
+  },
+
+  // Messaging & API Gateways
+  'RabbitMQ': {
+    name: 'RabbitMQ',
+    icon: 'simple-icons:rabbitmq',
+    color: 'text-orange-400',
+  },
+  'Kong': {
+    name: 'Kong',
+    icon: 'ph:globe-duotone',
+    color: 'text-blue-400',
+  },
+  'Minio': {
+    name: 'Minio',
+    icon: 'simple-icons:minio',
+    color: 'text-red-400',
+  },
+  'Auth0': {
+    name: 'Auth0',
+    icon: 'simple-icons:auth0',
+    color: 'text-orange-500',
+  },
+
+  // Mapping & Storage
+  'IndexedDB': {
+    name: 'IndexedDB',
+    icon: 'ph:hard-drives-duotone',
+    color: 'text-orange-400',
+  },
+  'Leaflet': {
+    name: 'Leaflet',
+    icon: 'simple-icons:leaflet',
+    color: 'text-green-500',
+  },
+
   // Other
   'Web Scraping': {
     name: 'Web Scraping',

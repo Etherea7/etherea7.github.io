@@ -151,21 +151,21 @@
 
 /* Command suggestions dropdown */
 .command-suggestions {
-  background-color: rgba(22, 27, 34, 0.95);
-  border: 1px solid rgba(74, 222, 128, 0.25);
-  border-radius: 6px;
+  background-color: var(--terminal-bg-secondary);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  border-radius: 8px;
   box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(74, 222, 128, 0.08);
-  backdrop-filter: blur(12px);
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(74, 222, 128, 0.1);
   overflow: hidden;
 }
 
 .command-suggestion-item {
-  padding: 8px 12px;
+  padding: 10px 14px;
   cursor: pointer;
   transition: background-color 0.15s ease, border-left 0.15s ease;
   border-left: 2px solid transparent;
+  font-size: 13px;
 }
 
 .command-suggestion-item:hover,

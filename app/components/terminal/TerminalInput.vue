@@ -150,7 +150,7 @@ const focusInput = () => {
       <Transition name="fade">
         <div
           v-if="showSuggestions && suggestions.length > 0"
-          class="absolute bottom-full left-0 right-0 mb-3 command-suggestions max-h-48 overflow-y-auto"
+          class="bg-terminal-bg-secondary border border-terminal-border rounded-xl shadow-lg absolute bottom-full left-0 right-0 mb-3 command-suggestions max-h-48 overflow-y-auto"
         >
           <button
             v-for="(suggestion, index) in suggestions"
@@ -160,8 +160,8 @@ const focusInput = () => {
             @click="selectSuggestion(suggestion)"
             @mouseenter="selectedSuggestionIndex = index"
           >
-            <span class="command-name">/{{ suggestion.name }}&nbsp; - &nbsp;</span>
-            <span class="command-desc">{{ suggestion.description }}</span>
+            <span class="command-name text-terminal-green">/{{ suggestion.name }}&nbsp; - &nbsp;</span>
+            <span class="command-desc text-terminal-text" >{{ suggestion.description }}</span>
           </button>
         </div>
       </Transition>
@@ -172,7 +172,7 @@ const focusInput = () => {
       >
         <form @submit.prevent="handleSubmit" class="flex items-center gap-3 px-4 py-3">
           <!-- Prompt -->
-          <span class="terminal-prompt whitespace-nowrap select-none flex items-center gap-2 text-sm">
+          <span class="terminal-prompt whitespace-nowrap text-terminal-green select-none flex items-center gap-2 text-sm">
             <span class="text-terminal-green">➜</span>
             <span class="terminal-prompt-path">~</span>
           </span>
@@ -181,9 +181,9 @@ const focusInput = () => {
           <div class="relative flex-1">
               <!-- Visual Layer (What user sees) -->
               <div class="absolute inset-0 pointer-events-none flex font-mono text-[16px] leading-normal overflow-hidden whitespace-pre items-center">
-                  <span class="text-terminal-text">{{ input.slice(0, cursorPosition) }}</span>
+                  <span class="text-terminal-green">{{ input.slice(0, cursorPosition) }}</span>
                   <span class="text-terminal-green animate-cursor-blink text-[1.1em] leading-none -mt-1">█</span>
-                  <span class="text-terminal-text">{{ input.slice(cursorPosition) }}</span>
+                  <span class="text-terminal-green">{{ input.slice(cursorPosition) }}</span>
               </div>
 
               <!-- Real Input (Invisible but interactive) -->
@@ -191,7 +191,7 @@ const focusInput = () => {
                 ref="inputRef"
                 v-model="input"
                 type="text"
-                class="w-full opacity-0 cursor-text caret-transparent bg-transparent border-none outline-none p-0 m-0 font-mono text-[16px] h-6"
+                class="text-terminal-green w-full opacity-0 cursor-text caret-transparent bg-transparent border-none outline-none p-0 m-0 font-mono text-[16px] h-6"
                 autocomplete="off"
                 autocapitalize="off"
                 spellcheck="false"

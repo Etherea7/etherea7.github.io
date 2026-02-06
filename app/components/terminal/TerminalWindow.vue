@@ -36,16 +36,8 @@ watch(
       <!-- Welcome Message (shown on home) -->
       <TerminalWelcome v-if="currentView === 'home' && history.length === 0" />
 
-      <!-- Terminal History -->
+      <!-- Terminal History (includes all commands and component output) -->
       <TerminalOutput />
-
-      <!-- Content Display -->
-      <div v-if="currentView !== 'home'" class="mt-6">
-        <ContentProjectsGrid v-if="currentView === 'projects'" />
-        <ContentExperienceList v-if="currentView === 'experience'" />
-        <ContentSkillsGrid v-if="currentView === 'skills'" />
-        <ContentInterestsDisplay v-if="currentView === 'interests'" />
-      </div>
     </div>
 
     <!-- Input Area -->

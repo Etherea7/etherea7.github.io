@@ -46,6 +46,6 @@ export const profile: ProfileData = {
       icon: 'ph:envelope',
     },
   ],
-  topSkills: ['Python', 'Vue 3', 'LangChain', 'Docker', 'AWS'],
+  topSkills: ['Python', 'Vue 3', 'LangChain', 'Docker', 'Next.js'],
   currentlyWorkingOn: 'Building AI-powered document parsing systems',
 }

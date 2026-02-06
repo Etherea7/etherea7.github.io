@@ -1,7 +1,7 @@
 import { ref, computed } from 'vue'
 import type { Component } from 'vue'
 
-export type ViewType = 'home' | 'projects' | 'experience' | 'skills' | 'interests' | 'about' | 'contact'
+export type ViewType = 'home' | 'projects' | 'experience' | 'skills' | 'interests' | 'about' | 'contact' | 'help'
 
 export interface TerminalEntry {
   id: string
