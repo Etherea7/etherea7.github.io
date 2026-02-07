@@ -85,7 +85,7 @@ const toggleExpand = (id: string) => {
         <div>
           <h4 class="font-semibold text-terminal-text mb-1">Fun Fact</h4>
           <p class="text-sm text-terminal-text-muted">
-            When I'm not coding, you'll probably find me watching anime, gaming,
+            When I'm not coding, you'll probably find me at church! In my own time I enjoy watching shows, gaming,
             or exploring new technologies. I believe in work-life balance and
             continuous learning!
           </p>

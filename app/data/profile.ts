@@ -28,7 +28,7 @@ export const profile: ProfileData = {
     company: 'CPF Board',
     active: true,
   },
-  bio: 'Information Systems @ SMU majoring in Data Science Analytics. Passionate about GenAI, Data Engineering, and building impactful web applications.',
+  bio: 'Information Systems @ SMU with a specialization in Business Analytics. Passionate about GenAI and building applications that bring value to people.',
   socials: [
     {
       name: 'GitHub',
