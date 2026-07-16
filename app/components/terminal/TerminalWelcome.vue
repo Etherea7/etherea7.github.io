@@ -26,7 +26,7 @@ const quickCommands = [
     <!-- Subtitle -->
     <div class="text-center animate-fade-in" style="animation-delay: 0.2s">
       <p class="text-terminal-text-muted">
-        AI/ML Engineer & Data Enthusiast
+        Software Engineer @ Dell Technologies
       </p>
       <p class="text-terminal-text-subtle text-sm mt-1">
         Singapore Management University • Information Systems

@@ -12,7 +12,7 @@ export const welcomeArt = `
 export const welcomeArtMobile = `
 ╔═══════════════════════╗
 ║  EMMANUEL KOH         ║
-║  AI/ML Engineer       ║
+║  Software Engineer    ║
 ╚═══════════════════════╝
 `
 

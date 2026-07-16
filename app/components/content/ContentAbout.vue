@@ -72,7 +72,7 @@ const drivingForces = [
           Information Systems @ Singapore Management University
         </p>
         <p class="text-terminal-text-subtle text-xs mt-1">
-          Majoring in Data Science Analytics
+          Second major in Data Science & Analytics • 2022–2026
         </p>
       </div>
 

@@ -9,6 +9,11 @@ const inputRef = ref<HTMLInputElement | null>(null)
 const showSuggestions = ref(false)
 const selectedSuggestionIndex = ref(0)
 const cursorPosition = ref(0)
+const activeSuggestionId = computed(() => (
+  showSuggestions.value && suggestions.value.length > 0
+    ? `terminal-command-suggestion-${selectedSuggestionIndex.value}`
+    : undefined
+))
 
 // Get matching suggestions
 const suggestions = computed(() => {
@@ -36,13 +41,15 @@ const updateCursorPosition = () => {
 
 // Handle form submission
 const handleSubmit = () => {
-  if (showSuggestions.value) {
-    showSuggestions.value = false
-  }
+  const selectedSuggestion = showSuggestions.value
+    ? suggestions.value[selectedSuggestionIndex.value]
+    : undefined
+  const command = selectedSuggestion ? `/${selectedSuggestion.name}` : input.value.trim()
 
-  if (!input.value.trim()) return
+  showSuggestions.value = false
+  if (!command) return
 
-  executeCommand(input.value)
+  executeCommand(command)
   input.value = ''
   cursorPosition.value = 0
   resetHistoryIndex()
@@ -150,11 +157,16 @@ const focusInput = () => {
       <Transition name="fade">
         <div
           v-if="showSuggestions && suggestions.length > 0"
+          id="terminal-command-suggestions"
+          role="listbox"
           class="bg-terminal-bg-secondary border border-terminal-border rounded-xl shadow-lg absolute bottom-full left-0 right-0 mb-3 command-suggestions max-h-48 overflow-y-auto"
         >
           <button
             v-for="(suggestion, index) in suggestions"
             :key="suggestion.name"
+            :id="`terminal-command-suggestion-${index}`"
+            role="option"
+            :aria-selected="index === selectedSuggestionIndex"
             class="command-suggestion-item w-full text-left flex items-center"
             :class="{ selected: index === selectedSuggestionIndex }"
             @click="selectSuggestion(suggestion)"
@@ -191,6 +203,12 @@ const focusInput = () => {
                 ref="inputRef"
                 v-model="input"
                 type="text"
+                aria-label="Terminal command"
+                role="combobox"
+                aria-autocomplete="list"
+                :aria-expanded="showSuggestions && suggestions.length > 0"
+                aria-controls="terminal-command-suggestions"
+                :aria-activedescendant="activeSuggestionId"
                 class="text-terminal-green w-full opacity-0 cursor-text caret-transparent bg-transparent border-none outline-none p-0 m-0 font-mono text-[16px] h-6"
                 autocomplete="off"
                 autocapitalize="off"

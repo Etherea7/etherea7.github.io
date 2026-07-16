@@ -5,7 +5,7 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'AI/ML Engineer & Data Enthusiast - Interactive terminal portfolio of Emmanuel Justin Koh',
+      content: 'Software Engineer at Dell Technologies - interactive terminal portfolio of Emmanuel Justin Koh',
     },
   ],
 })

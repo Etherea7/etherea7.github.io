@@ -28,13 +28,15 @@ const colorClasses = {
 </script>
 
 <template>
-  <div
-    class="content-card card-hover p-6"
+  <button
+    type="button"
+    class="content-card card-hover w-full p-6 text-left"
     :class="[
       clickable && 'cursor-pointer',
       colorClasses[accentColor],
     ]"
-    @click="clickable && emit('click')"
+    :disabled="!clickable"
+    @click="emit('click')"
   >
     <!-- Header -->
     <div class="flex items-start justify-between gap-4 mb-3">
@@ -61,5 +63,5 @@ const colorClasses = {
 
     <!-- Footer -->
     <slot name="footer" />
-  </div>
+  </button>
 </template>

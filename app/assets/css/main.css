@@ -72,16 +72,8 @@ body {
 }
 
 /* Font classes */
-.font-display {
-  font-family: 'Space Grotesk', sans-serif;
-}
-
 .font-mono {
   font-family: 'JetBrains Mono', monospace;
-}
-
-.font-pixel {
-  font-family: 'Silkscreen', cursive;
 }
 
 /* Terminal text glow effect */

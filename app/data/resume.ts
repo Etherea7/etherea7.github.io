@@ -20,10 +20,20 @@ export interface Interest {
 
 export const experiences: Experience[] = [
   {
+    id: 'dell',
+    company: 'Dell Technologies',
+    role: 'Software Engineer',
+    duration: 'Present',
+    description: 'Currently working as a Software Engineer at Dell Technologies.',
+    learnings: [],
+    technologies: [],
+    type: 'work',
+  },
+  {
     id: 'cpf',
     company: 'CPF Board',
     role: 'GenAI & Customer Engagement Intern',
-    duration: 'Present',
+    duration: 'Previous Internship',
     description: 'Working on Generative AI solutions for customer engagement and service optimization.',
     learnings: [
       'Developing GenAI-powered customer service tools',
@@ -77,6 +87,36 @@ export const experiences: Experience[] = [
 ]
 
 export const projects: Experience[] = [
+  {
+    id: 'workflow-skills',
+    company: 'Personal Project',
+    role: 'Developer Workflow Skills',
+    duration: '2026',
+    description: 'Portable suite of seven workflow skills that helps Claude Code, Codex, and compatible agents plan, implement, debug, explore, design, improve, and set up software projects through resumable, validated workflows.',
+    learnings: [
+      'Designed seven composable workflows with shared resume, verification, bailout, and delegation guardrails',
+      'Added deterministic validation, routing evaluations, and cross-host installation support',
+      'Packaged the suite for Claude Code, Codex, and Agent Skills-compatible hosts',
+    ],
+    technologies: ['JavaScript', 'Shell', 'Python', 'AI Agents', 'Codex', 'Claude Code'],
+    type: 'project',
+    link: 'https://github.com/Etherea7/workflow-skills',
+  },
+  {
+    id: 'toto-gen-site',
+    company: 'Personal Project',
+    role: 'Singapore TOTO Explorer',
+    duration: 'Side Project',
+    description: 'Next.js application for generating and checking Singapore TOTO combinations, exploring historical draw data, and visualizing number statistics.',
+    learnings: [
+      'Built multiple combination-generation strategies and a checker against historical draws',
+      'Added analytics dashboards for number frequency and range distributions',
+      'Implemented local generation history and Convex-backed lottery data workflows',
+    ],
+    technologies: ['Next.js', 'TypeScript', 'React', 'Convex', 'Recharts', 'Tailwind CSS'],
+    type: 'project',
+    link: 'https://github.com/Etherea7/TotoGenSite',
+  },
   {
     id: 'nomura-fyp',
     company: 'Nomura (FYP)',
@@ -271,9 +311,9 @@ export const interests: Interest[] = [
   },
   {
     id: 'fitness',
-    name: 'Fitness',
+    name: 'Running & Fitness',
     icon: 'ph:barbell-duotone',
-    description: 'My recent fitness activities',
-    details: ['Table Tennis', 'Running', 'Cycling', 'Gym'],
+    description: 'Recently started running and enjoying the process of building consistency and endurance.',
+    details: ['Running', 'Table Tennis', 'Cycling', 'Gym'],
   },
 ]

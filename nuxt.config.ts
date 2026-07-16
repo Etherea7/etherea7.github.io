@@ -34,9 +34,7 @@ export default defineNuxtConfig({
   // Google Fonts configuration
   googleFonts: {
     families: {
-      'Space+Grotesk': [400, 500, 600, 700],
       'JetBrains+Mono': [400, 500],
-      'Silkscreen': [400, 700],
     },
     display: 'swap',
     preload: true,
@@ -62,7 +60,7 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'AI/ML Engineer & Data Enthusiast - Interactive terminal portfolio of Emmanuel Justin Koh' },
+        { name: 'description', content: 'Software Engineer at Dell Technologies - interactive terminal portfolio of Emmanuel Justin Koh' },
         { name: 'theme-color', content: '#0D1117' },
       ],
       link: [

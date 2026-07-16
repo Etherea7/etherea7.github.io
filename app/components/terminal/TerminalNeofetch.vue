@@ -12,9 +12,9 @@ const uptime = computed(() => {
 const info = [
   { label: 'OS', value: 'EmmanuelOS v2.0' },
   { label: 'Host', value: 'Portfolio' },
-  { label: 'Kernel', value: 'Vue 3.5.13' },
+  { label: 'Kernel', value: 'Vue 3' },
   { label: 'Uptime', value: uptime.value },
-  { label: 'Packages', value: '25 (npm)' },
+  { label: 'Packages', value: 'npm' },
   { label: 'Shell', value: 'zsh 5.9' },
   { label: 'Resolution', value: '1920x1080' },
   { label: 'DE', value: 'Nuxt 3' },
