@@ -1,13 +1,4 @@
-import { ref, markRaw } from 'vue'
-import TerminalNeofetch from '~/components/terminal/TerminalNeofetch.vue'
-import TerminalSnake from '~/components/terminal/TerminalSnake.vue'
-import ContentProjectsGrid from '~/components/content/ContentProjectsGrid.vue'
-import ContentExperienceList from '~/components/content/ContentExperienceList.vue'
-import ContentSkillsGrid from '~/components/content/ContentSkillsGrid.vue'
-import ContentInterestsDisplay from '~/components/content/ContentInterestsDisplay.vue'
-import ContentAbout from '~/components/content/ContentAbout.vue'
-import ContentContact from '~/components/content/ContentContact.vue'
-import ContentHelp from '~/components/content/ContentHelp.vue'
+import { defineAsyncComponent, ref, markRaw } from 'vue'
 import { useTerminal } from './useTerminal'
 import { commands, findCommand, getCommandSuggestions, type Command } from '~/data/commands'
 import {
@@ -16,6 +7,16 @@ import {
   vimResponse,
   hackingLines,
 } from '~/data/ascii'
+
+const TerminalNeofetch = defineAsyncComponent(() => import('~/components/terminal/TerminalNeofetch.vue'))
+const TerminalSnake = defineAsyncComponent(() => import('~/components/terminal/TerminalSnake.vue'))
+const ContentProjectsGrid = defineAsyncComponent(() => import('~/components/content/ContentProjectsGrid.vue'))
+const ContentExperienceList = defineAsyncComponent(() => import('~/components/content/ContentExperienceList.vue'))
+const ContentSkillsGrid = defineAsyncComponent(() => import('~/components/content/ContentSkillsGrid.vue'))
+const ContentInterestsDisplay = defineAsyncComponent(() => import('~/components/content/ContentInterestsDisplay.vue'))
+const ContentAbout = defineAsyncComponent(() => import('~/components/content/ContentAbout.vue'))
+const ContentContact = defineAsyncComponent(() => import('~/components/content/ContentContact.vue'))
+const ContentHelp = defineAsyncComponent(() => import('~/components/content/ContentHelp.vue'))
 
 // Command history for up/down navigation
 const commandHistory = ref<string[]>([])

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watch, onUnmounted } from 'vue'
+import { nextTick, ref, watch, onUnmounted } from 'vue'
 
 interface Props {
   show: boolean
@@ -15,21 +15,51 @@ const emit = defineEmits<{
   close: []
 }>()
 
-// Handle ESC key to close
+const dialogRef = ref<HTMLElement | null>(null)
+let previouslyFocusedElement: HTMLElement | null = null
+const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 const handleKeydown = (event: KeyboardEvent) => {
   if (event.key === 'Escape' && props.show) {
     emit('close')
+    return
+  }
+
+  if (event.key === 'Tab' && props.show && dialogRef.value) {
+    const focusableElements = Array.from(
+      dialogRef.value.querySelectorAll<HTMLElement>(focusableSelector),
+    )
+    const firstElement = focusableElements[0]
+    const lastElement = focusableElements.at(-1)
+
+    if (!firstElement || !lastElement) {
+      event.preventDefault()
+      dialogRef.value.focus()
+    } else if (event.shiftKey && (
+      document.activeElement === firstElement
+      || document.activeElement === dialogRef.value
+    )) {
+      event.preventDefault()
+      lastElement.focus()
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault()
+      firstElement.focus()
+    }
   }
 }
 
 // Add/remove event listener
 watch(() => props.show, (isShown) => {
   if (isShown) {
+    previouslyFocusedElement = document.activeElement as HTMLElement | null
     document.addEventListener('keydown', handleKeydown)
     document.body.style.overflow = 'hidden'
+    nextTick(() => dialogRef.value?.focus())
   } else {
     document.removeEventListener('keydown', handleKeydown)
     document.body.style.overflow = ''
+    previouslyFocusedElement?.focus()
+    previouslyFocusedElement = null
   }
 })
 
@@ -45,6 +75,11 @@ onUnmounted(() => {
     <Transition name="image-modal">
       <div
         v-if="show"
+        ref="dialogRef"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="`Image preview: ${alt}`"
+        tabindex="-1"
         class="fixed inset-0 z-50 flex items-center justify-center p-4"
       >
         <!-- Backdrop -->
@@ -57,6 +92,8 @@ onUnmounted(() => {
         <div class="relative max-w-[90vw] max-h-[90vh]">
           <!-- Close Button -->
           <button
+            type="button"
+            aria-label="Close image preview"
             @click="emit('close')"
             class="absolute -top-12 right-0 p-2 text-white/70 hover:text-white transition-colors z-10"
             title="Close (ESC)"

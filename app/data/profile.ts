@@ -22,13 +22,13 @@ export interface ProfileData {
 export const profile: ProfileData = {
   profileImage: '/images/profile.jpg',
   name: 'Emmanuel Justin Koh',
-  title: 'AI/ML Engineer',
+  title: 'Software Engineer',
   status: {
     label: 'Currently at',
-    company: 'CPF Board',
+    company: 'Dell Technologies',
     active: true,
   },
-  bio: 'Information Systems @ SMU with a specialization in Business Analytics. Passionate about GenAI and building applications that bring value to people.',
+  bio: 'Software Engineer at Dell Technologies with an Information Systems background from SMU and a second major in Data Science & Analytics. I enjoy building reliable software, AI-enabled products, developer workflows, and data-driven applications.',
   socials: [
     {
       name: 'GitHub',
@@ -47,5 +47,5 @@ export const profile: ProfileData = {
     },
   ],
   topSkills: ['Python', 'Vue 3', 'LangChain', 'Docker', 'Next.js'],
-  currentlyWorkingOn: 'Building AI-powered document parsing systems',
+  currentlyWorkingOn: 'Building reliable software and improving developer workflows',
 }

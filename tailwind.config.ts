@@ -32,9 +32,7 @@ export default {
         },
       },
       fontFamily: {
-        display: ['Space Grotesk', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
-        pixel: ['Silkscreen', 'cursive'],
       },
       animation: {
         'cursor-blink': 'blink 1s step-end infinite',

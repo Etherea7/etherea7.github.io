@@ -193,3 +193,9 @@ Then implement the command handler in `app/composables/useCommands.ts`.
 3. **Match technology names** - Ensure tech names match `techIcons.ts` exactly
 4. **Test on mobile** - Long text may wrap awkwardly on small screens
 5. **Update profile image** - Place in `public/images/` folder
+
+## Fact-Checking Professional Content
+
+Employment and project claims must come from a direct user statement or a
+public source. Do not infer internal duties, dates, technologies, achievements,
+or graduation status from a job title or company name.

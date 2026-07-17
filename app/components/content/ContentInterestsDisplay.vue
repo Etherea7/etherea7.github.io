@@ -24,10 +24,11 @@ const toggleExpand = (id: string) => {
 
     <!-- Interests Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div
+      <button
         v-for="(interest, index) in interests"
+        type="button"
         :key="interest.id"
-        class="content-card cursor-pointer transition-all animate-fade-in"
+        class="content-card w-full cursor-pointer text-left transition-all animate-fade-in"
         :class="[
           expandedId === interest.id
             ? 'border-terminal-orange bg-terminal-orange/5'
@@ -35,6 +36,7 @@ const toggleExpand = (id: string) => {
         ]"
         :style="{ animationDelay: `${index * 0.1}s` }"
         @click="toggleExpand(interest.id)"
+        :aria-expanded="expandedId === interest.id"
       >
         <!-- Icon & Name -->
         <div class="flex items-center gap-3 mb-2">
@@ -75,7 +77,7 @@ const toggleExpand = (id: string) => {
           />
           <span>{{ expandedId === interest.id ? 'Show less' : 'Show more' }}</span>
         </div>
-      </div>
+      </button>
     </div>
 
     <!-- Fun Fact -->

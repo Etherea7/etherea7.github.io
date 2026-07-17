@@ -25,3 +25,4 @@ logs
 .agent/
 .claude/
 .playwright-mcp/
+.worktrees/

@@ -15,15 +15,20 @@ const profileImageUrl = computed(() => useAssetUrl(profile.profileImage))
     <div class="text-center">
       <!-- Profile Image -->
       <div class="relative inline-block mb-4">
-        <img
-          :src="profileImageUrl"
-          :alt="profile.name"
-          class="w-24 h-24 rounded-full border-2 border-terminal-green object-cover cursor-pointer hover:border-terminal-cyan hover:scale-105 transition-all duration-200"
-          style="cursor: pointer;"
-          title="Click to enlarge"
+        <button
+          type="button"
+          aria-label="Enlarge profile image"
+          class="rounded-full"
           @click="showImageModal = true"
-          @error="(e) => (e.target as HTMLImageElement).src = 'https://api.dicebear.com/7.x/initials/svg?seed=' + profile.name"
-        />
+        >
+          <img
+            :src="profileImageUrl"
+            :alt="profile.name"
+            class="w-24 h-24 rounded-full border-2 border-terminal-green object-cover cursor-pointer hover:border-terminal-cyan hover:scale-105 transition-all duration-200"
+            title="Click to enlarge"
+            @error="(e) => (e.target as HTMLImageElement).src = 'https://api.dicebear.com/7.x/initials/svg?seed=' + profile.name"
+          />
+        </button>
         <div
           v-if="profile.status.active"
           class="absolute bottom-1 right-1 w-4 h-4 bg-terminal-green rounded-full border-2 border-terminal-bg-secondary"

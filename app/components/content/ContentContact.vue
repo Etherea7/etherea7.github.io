@@ -29,7 +29,7 @@ const contactMethods = [
 const contactReasons = [
   'Collaboration opportunities',
   'Project discussions',
-  'AI/ML related queries',
+  'Software engineering and AI discussions',
   'Just to say hi!',
 ]
 </script>

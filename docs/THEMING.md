@@ -101,17 +101,13 @@ animation: {
 
 ### Fonts
 
-The terminal uses these font families (configured in `tailwind.config.ts`):
-
-- **Terminal text**: JetBrains Mono (monospace)
-- **Pixel accents**: Silkscreen (for retro elements)
-- **Display text**: Space Grotesk (headings in cards)
+The terminal uses JetBrains Mono, configured in `tailwind.config.ts`.
 
 Fonts are loaded via Google Fonts in `nuxt.config.ts`. To change fonts:
 
 1. Update the Google Fonts link in `nuxt.config.ts`
 2. Update `fontFamily` in `tailwind.config.ts`
-3. Update font classes in `main.css` if needed
+3. Update the `.font-mono` class in `main.css` if needed
 
 ### Font Sizes
 
