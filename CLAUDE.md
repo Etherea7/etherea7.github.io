@@ -162,7 +162,7 @@ Edit `app/data/ascii.ts`
 7. **Responsive Design**: Works on all screen sizes
 
 ## Important Notes
-- Node.js 20+ required
+- Node.js 22+ required
 - GSAP animations are client-side only
 - GitHub Pages requires `npm run generate`
 - All animations respect `prefers-reduced-motion`
